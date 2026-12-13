@@ -3,6 +3,8 @@ title: Horizonte
 summary: Earth observation, weather and satellites over Spain and the western Mediterranean — one project made of small modules that share data and design, from a Meteosat viewer to an hourly weather data warehouse.
 status: live
 featured: true
+# Hidden by Gabriel on 2026-12-14 until it is finished; set to false to show it again.
+hidden: true
 order: 1
 areas: [earth-observation, architecture, software, ml]
 theme: sky

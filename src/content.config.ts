@@ -25,6 +25,11 @@ const projects = defineCollection({
      * its modules) without deleting it. Set back to false to show it again.
      */
     hidden: z.boolean().default(false),
+    /**
+     * `project` (default): machine learning, data and Earth observation work, shown first.
+     * `utility`: small tools and side projects, listed apart under "Personal utilities".
+     */
+    category: z.enum(['project', 'utility']).default('project'),
     /** Lower numbers appear first. */
     order: z.number().int().default(100),
     areas: z.array(z.enum(focusAreaIds)).min(1),

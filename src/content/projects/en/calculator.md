@@ -3,8 +3,8 @@ title: Calculator
 summary: A scientific calculator for the browser that draws formulas as on paper — real fractions, exponents and roots — and solves equations in x. Can be added to a phone's home screen.
 status: live
 featured: false
-# Hidden until the "personal utilities" section exists (Gabriel's request, 2026-12-14); set to false to show it.
-hidden: true
+hidden: false
+category: utility
 order: 60
 areas: [software]
 theme: aurora
@@ -22,7 +22,10 @@ usage:
 repoUrl: https://github.com/6roli/calculator
 repoIsPublic: true
 needsReview: true
-problem: null
+problem: >-
+  Ordinary calculator apps show a long formula as one line of text, which is hard to read and check. I wanted a
+  quick calculator I can open from the keyboard or the phone's home screen that draws formulas as on paper and
+  solves simple equations as well.
 data: >-
   None: everything is computed in the browser. Angle mode, the last answer, memory and history are kept only in the
   browser's local storage.

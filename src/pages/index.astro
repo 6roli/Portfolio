@@ -9,16 +9,20 @@ import { getProjects, projectSlug } from '../lib/projects';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = useTranslations(locale);
-const projects = await getProjects(locale);
+const all = await getProjects(locale);
+// Main work (ML, data, Earth observation) leads the page; small tools get their own section below.
+const projects = all.filter((project) => project.data.category === 'project');
+const utilities = all.filter((project) => project.data.category === 'utility');
 const featured = projects.filter((project) => project.data.featured);
 const live = projects.filter((project) => project.data.status === 'live');
 const latest = live[0];
 // An app whose project is hidden (hidden: true) is not listed either.
 const visibleSlugs = new Set(projects.map(projectSlug));
+// Live apps lists main projects only; utilities have their own section.
 const liveApps = apps.filter((app) => visibleSlugs.has(app.projectSlug));
 ---
 
-<BaseLayout image="/images/projects/horizonte.jpg">
+<BaseLayout image="/images/projects/calculator.jpg">
   <section class="hero" slot="hero">
     <div class="container hero__inner">
       {
@@ -41,10 +45,15 @@ const liveApps = apps.filter((app) => visibleSlugs.has(app.projectSlug));
           <a class="button" href={localizedPath('/projects/', locale)}>{t('home.allProjects')}</a>
           <a class="button button--ghost" href={localizedPath('/about/', locale)}>{t('nav.about')}</a>
         </div>
-        <p class="hero__meta">
-          <strong>{live.length}</strong> {t('home.liveCount')}<br />
-          <strong>{projects.length}</strong> {t('home.projectCount')}
-        </p>
+        {
+          projects.length > 0 && (
+            <p class="hero__meta">
+              <strong>{live.length}</strong> {t('home.liveCount')}
+              <br />
+              <strong>{projects.length}</strong> {t('home.projectCount')}
+            </p>
+          )
+        }
       </div>
     </div>
     <LiquidBands id="home-liquid" />
@@ -69,13 +78,42 @@ const liveApps = apps.filter((app) => visibleSlugs.has(app.projectSlug));
   <section aria-labelledby="featured-title">
     <p class="eyebrow">{t('home.featuredEyebrow')}</p>
     <h2 id="featured-title">{t('home.featured')}</h2>
-    <div class="grid">
-      {featured.map((project) => <ProjectCard project={project} />)}
-    </div>
-    <p class="more">
-      <a class="button button--ghost" href={localizedPath('/projects/', locale)}>{t('home.allProjects')} →</a>
-    </p>
+    {
+      featured.length > 0 ? (
+        <div class="grid">
+          {featured.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      ) : (
+        <p class="muted">{t('projects.comingSoon')}</p>
+      )
+    }
+    {
+      projects.length > 0 && (
+        <p class="more">
+          <a class="button button--ghost" href={localizedPath('/projects/', locale)}>
+            {t('home.allProjects')} →
+          </a>
+        </p>
+      )
+    }
   </section>
+
+  {
+    utilities.length > 0 && (
+      <section aria-labelledby="utilities-title">
+        <p class="eyebrow">{t('utilities.eyebrow')}</p>
+        <h2 id="utilities-title">{t('utilities.title')}</h2>
+        <p class="muted">{t('utilities.intro')}</p>
+        <div class="grid">
+          {utilities.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   {
     liveApps.length > 0 && (

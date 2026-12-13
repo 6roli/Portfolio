@@ -31,6 +31,11 @@ export const en = {
   'home.apps': 'Live applications',
 
   'projects.eyebrow': 'Work',
+  'utilities.eyebrow': 'Small tools',
+  'utilities.title': 'Personal utilities',
+  'utilities.intro': 'Small tools I built for my own use. They are free and run entirely in the browser.',
+  'projects.comingSoon':
+    'My machine learning and data projects will appear here once they are finished and documented.',
   'projects.title': 'Projects',
   'projects.intro':
     'Each project explains the problem, the data, the method, the results and the limitations, with links to code and demos where available.',
