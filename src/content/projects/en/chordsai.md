@@ -3,6 +3,8 @@ title: ChordsAI
 summary: A chat assistant that explains chords and plays them in your browser, with a two-octave on-screen piano and optional look-up of a song's chords. Built with LangGraph and Groq.
 status: live
 featured: true
+# Hidden by Gabriel on 2026-12-14; set to false to show it again.
+hidden: true
 order: 15
 areas: [ml, software]
 theme: violet

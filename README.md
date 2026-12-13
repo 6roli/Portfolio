@@ -166,6 +166,12 @@ home page, the projects list, the CV page and the live-apps list, and its own pa
 parent (for example `horizonte.md`) also hides its modules. Set it back to `false` (or delete the line) to show it
 again. Every live app should also be in `apps` in `src/config/site.ts`, with `projectSlug` pointing to its project.
 
+Currently hidden: **ChordsAI** (since 14 December 2026).
+
+The **CV page** is optional too: `optionalPages.cv` in `src/config/site.ts`. While it is `false` (since 14 December
+2026, until it has education, experience and the PDF), CV is not in the menu and `/cv/` sends visitors to the home
+page. Set it to `true` to bring it back.
+
 ## Adding Spanish
 
 1. Add `'es'` to `i18n.locales` in `astro.config.mjs`.

@@ -114,4 +114,13 @@ export const apps: AppLink[] = [
   },
 ];
 
+/**
+ * Optional pages. A page set to false is left out of the menu and its URL sends
+ * visitors to the home page. Set it back to true to show it again.
+ */
+export const optionalPages = {
+  /** Hidden on 2026-12-14 until it has real content (education, experience, PDF). */
+  cv: false,
+};
+
 export const githubUrl = `https://github.com/${profile.githubUser}`;
