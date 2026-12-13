@@ -112,6 +112,13 @@ export const apps: AppLink[] = [
     repoIsPublic: true,
     projectSlug: 'chordsai',
   },
+  {
+    name: 'Calculator',
+    url: 'https://calculator.gabriel-olius.workers.dev',
+    repoUrl: 'https://github.com/6roli/calculator',
+    repoIsPublic: true,
+    projectSlug: 'calculator',
+  },
 ];
 
 /**
