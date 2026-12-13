@@ -36,7 +36,7 @@ results: >-
   accuracy: across the capitals, forecasts 1–6 hours ahead missed the observed temperature by about 1 °C on
   average (mean absolute error 0.98 °C on 18 October). The table above is read live from the latest run.
 limitations: >-
-  The dataset is days old, not years: longer lead times and seasonal effects cannot be evaluated yet. The forecast
+  The dataset is weeks old, not years: seasonal effects cannot be evaluated yet. The forecast
   time is the download hour, not the model run time. A single station may not represent a whole city. On the first
   day GitHub's scheduler skipped most hours, so forecasts from those hours are missing (observations were recovered,
   since each AEMET download covers 24 hours); since 19 October a Cloudflare Cron Trigger starts every run on time.

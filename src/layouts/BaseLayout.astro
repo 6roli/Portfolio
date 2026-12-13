@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { profile, githubUrl } from '../config/site';
+import { profile, githubUrl, optionalPages } from '../config/site';
 import { themeStyle, type ThemeId } from '../config/themes';
 import { localizedPath, useTranslations } from '../i18n';
 
@@ -26,7 +26,7 @@ const navItems = [
   { href: localizedPath('/', locale), label: t('nav.home') },
   { href: localizedPath('/projects/', locale), label: t('nav.projects') },
   { href: localizedPath('/about/', locale), label: t('nav.about') },
-  { href: localizedPath('/cv/', locale), label: t('nav.cv') },
+  ...(optionalPages.cv ? [{ href: localizedPath('/cv/', locale), label: t('nav.cv') }] : []),
 ];
 const contactHref = localizedPath('/contact/', locale);
 

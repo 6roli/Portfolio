@@ -39,7 +39,7 @@ export const profile: Profile = {
   location: null,
   email: 'gabriel.olius@gmail.com',
   githubUser: '6roli',
-  linkedinUrl: 'https://www.linkedin.com/in/gabriel-o-981534229/?isSelfProfile=true',
+  linkedinUrl: 'https://www.linkedin.com/in/gabriel-o-981534229/',
   otherLinks: [],
   cvFile: null,
 };
@@ -91,6 +91,43 @@ export const apps: AppLink[] = [
     repoIsPublic: false,
     projectSlug: 'horizonte',
   },
+  {
+    name: 'CV Kit',
+    url: 'https://cv-kit.gabriel-olius.workers.dev',
+    repoUrl: 'https://github.com/6roli/cv-kit',
+    repoIsPublic: true,
+    projectSlug: 'cv-kit',
+  },
+  {
+    name: 'Car rental chatbot',
+    url: 'https://car-rental-chatbot.onrender.com',
+    repoUrl: 'https://github.com/6roli/Car_Rental_Chatbot',
+    repoIsPublic: true,
+    projectSlug: 'car-rental-chatbot',
+  },
+  {
+    name: 'ChordsAI',
+    url: 'https://chordsai.onrender.com',
+    repoUrl: 'https://github.com/6roli/ChordsAI',
+    repoIsPublic: true,
+    projectSlug: 'chordsai',
+  },
+  {
+    name: 'Calculator',
+    url: 'https://calculator.gabriel-olius.workers.dev',
+    repoUrl: 'https://github.com/6roli/calculator',
+    repoIsPublic: true,
+    projectSlug: 'calculator',
+  },
 ];
+
+/**
+ * Optional pages. A page set to false is left out of the menu and its URL sends
+ * visitors to the home page. Set it back to true to show it again.
+ */
+export const optionalPages = {
+  /** Hidden on 2026-12-14 until it has real content (education, experience, PDF). */
+  cv: false,
+};
 
 export const githubUrl = `https://github.com/${profile.githubUser}`;

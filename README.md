@@ -124,6 +124,8 @@ title: Flood mapping from Sentinel-1
 summary: One or two sentences (max 220 characters).
 status: in-progress            # live | in-progress | repository
 featured: true                 # shown on the home page
+hidden: false                  # true hides it everywhere without deleting it
+category: project              # project (ML, data, EO; shown first) | utility ("Personal utilities" section)
 order: 5                       # lower = earlier
 areas: [ml, earth-observation] # ml | software | architecture | earth-observation
 theme: sky                     # aurora | sky | ember | violet | moss (src/config/themes.ts)
@@ -157,6 +159,27 @@ Prefer real images, maps and results. No self-rated skill percentages.
 
 Pages with `needsReview: true` show a notice until I confirm their text. Currently: car rental chatbot, ChordsAI,
 CV Kit, Horizonte and the weather warehouse module.
+
+### Hiding a project
+
+To take a project off the site without deleting it, add `hidden: true` to its front matter. It disappears from the
+home page, the projects list, the CV page and the live-apps list, and its own page is no longer built. Hiding a
+parent (for example `horizonte.md`) also hides its modules. Set it back to `false` (or delete the line) to show it
+again. Every live app should also be in `apps` in `src/config/site.ts`, with `projectSlug` pointing to its project.
+
+Currently hidden (since 14 December 2026, until each one is finished): **Horizonte** with its modules, the **car
+rental chatbot**, **ChordsAI** and **CV Kit**. Only the **Calculator** is visible, under "Personal utilities".
+
+### Projects and personal utilities
+
+`category: project` (the default) is for machine learning, data and Earth-observation work: it fills the projects
+grid, the featured list and the live-apps list on the home page. `category: utility` is for small tools and side
+projects: they get their own "Personal utilities" section below, on the home page and on `/projects/`. While no
+`project` is visible, both pages say the main projects will appear once they are finished.
+
+The **CV page** is optional too: `optionalPages.cv` in `src/config/site.ts`. While it is `false` (since 14 December
+2026, until it has education, experience and the PDF), CV is not in the menu and `/cv/` sends visitors to the home
+page. Set it to `true` to bring it back.
 
 ## Adding Spanish
 

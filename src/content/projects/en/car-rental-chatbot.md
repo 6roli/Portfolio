@@ -3,6 +3,8 @@ title: Car rental chatbot
 summary: A multi-agent conversational assistant for a car rental service, built with LangGraph and Groq — search by city and dates, recommendations and a simulated booking. Live demo with a fictional fleet.
 status: live
 featured: true
+# Hidden by Gabriel on 2026-12-14 until it is finished; set to false to show it again.
+hidden: true
 order: 10
 areas: [ml, software, architecture]
 theme: ember

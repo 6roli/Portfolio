@@ -25,10 +25,18 @@ export function parentSlug(project: Project): string | null {
 
 const byOrder = (a: Project, b: Project) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title);
 
-/** Every project and module of one locale (used to build the pages). */
+/**
+ * Every visible project and module of one locale (used to build the pages).
+ * A project with `hidden: true` is left out, and so are the modules of a hidden parent.
+ */
 export async function getAllProjects(locale: string = defaultLocale): Promise<Project[]> {
   const all = await getCollection('projects', (entry) => projectLocale(entry) === locale);
-  return all.sort(byOrder);
+  const hiddenSlugs = new Set(all.filter((entry) => entry.data.hidden).map(projectSlug));
+  const isHidden = (entry: Project): boolean => {
+    const parent = parentSlug(entry);
+    return hiddenSlugs.has(projectSlug(entry)) || (parent !== null && hiddenSlugs.has(parent));
+  };
+  return all.filter((entry) => !isHidden(entry)).sort(byOrder);
 }
 
 /** Top-level projects for one locale, ordered by `order` then title. */

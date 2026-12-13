@@ -3,6 +3,8 @@ title: CV Kit
 summary: A free CV builder that runs entirely in your browser — write your CV once as structured data, pick a template and download a polished PDF. No accounts, no server, your data never leaves your computer.
 status: live
 featured: true
+# Hidden by Gabriel on 2026-12-14 until it is finished; set to false to show it again.
+hidden: true
 order: 20
 areas: [software, architecture]
 theme: moss
