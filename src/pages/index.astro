@@ -13,6 +13,9 @@ const projects = await getProjects(locale);
 const featured = projects.filter((project) => project.data.featured);
 const live = projects.filter((project) => project.data.status === 'live');
 const latest = live[0];
+// An app whose project is hidden (hidden: true) is not listed either.
+const visibleSlugs = new Set(projects.map(projectSlug));
+const liveApps = apps.filter((app) => visibleSlugs.has(app.projectSlug));
 ---
 
 <BaseLayout image="/images/projects/horizonte.jpg">
@@ -75,12 +78,12 @@ const latest = live[0];
   </section>
 
   {
-    apps.length > 0 && (
+    liveApps.length > 0 && (
       <section aria-labelledby="apps-title">
         <p class="eyebrow">{t('home.appsEyebrow')}</p>
         <h2 id="apps-title">{t('home.apps')}</h2>
         <ul class="apps">
-          {apps.map((app) => (
+          {liveApps.map((app) => (
             <li>
               <a class="app panel" href={app.url}>
                 <span class="app__dot" aria-hidden="true" />

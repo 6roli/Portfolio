@@ -314,7 +314,8 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
 
   @media (max-width: 48rem) {
     .block {
-      grid-template-columns: 1fr;
+      /* minmax(0, …): a plain 1fr grows to fit the wide diagram and the whole page scrolls sideways on phones. */
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

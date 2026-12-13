@@ -39,7 +39,7 @@ export const profile: Profile = {
   location: null,
   email: 'gabriel.olius@gmail.com',
   githubUser: '6roli',
-  linkedinUrl: 'https://www.linkedin.com/in/gabriel-o-981534229/?isSelfProfile=true',
+  linkedinUrl: 'https://www.linkedin.com/in/gabriel-o-981534229/',
   otherLinks: [],
   cvFile: null,
 };
@@ -90,6 +90,27 @@ export const apps: AppLink[] = [
     repoUrl: 'https://github.com/6roli/Horizonte',
     repoIsPublic: false,
     projectSlug: 'horizonte',
+  },
+  {
+    name: 'CV Kit',
+    url: 'https://cv-kit.gabriel-olius.workers.dev',
+    repoUrl: 'https://github.com/6roli/cv-kit',
+    repoIsPublic: true,
+    projectSlug: 'cv-kit',
+  },
+  {
+    name: 'Car rental chatbot',
+    url: 'https://car-rental-chatbot.onrender.com',
+    repoUrl: 'https://github.com/6roli/Car_Rental_Chatbot',
+    repoIsPublic: true,
+    projectSlug: 'car-rental-chatbot',
+  },
+  {
+    name: 'ChordsAI',
+    url: 'https://chordsai.onrender.com',
+    repoUrl: 'https://github.com/6roli/ChordsAI',
+    repoIsPublic: true,
+    projectSlug: 'chordsai',
   },
 ];
 

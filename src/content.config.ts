@@ -20,6 +20,11 @@ const projects = defineCollection({
     summary: z.string().min(1).max(220),
     status: z.enum(['live', 'in-progress', 'repository']),
     featured: z.boolean().default(false),
+    /**
+     * True hides the project everywhere (lists, home, CV, its own page and, for a parent,
+     * its modules) without deleting it. Set back to false to show it again.
+     */
+    hidden: z.boolean().default(false),
     /** Lower numbers appear first. */
     order: z.number().int().default(100),
     areas: z.array(z.enum(focusAreaIds)).min(1),

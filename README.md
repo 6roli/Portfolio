@@ -124,6 +124,7 @@ title: Flood mapping from Sentinel-1
 summary: One or two sentences (max 220 characters).
 status: in-progress            # live | in-progress | repository
 featured: true                 # shown on the home page
+hidden: false                  # true hides it everywhere without deleting it
 order: 5                       # lower = earlier
 areas: [ml, earth-observation] # ml | software | architecture | earth-observation
 theme: sky                     # aurora | sky | ember | violet | moss (src/config/themes.ts)
@@ -157,6 +158,13 @@ Prefer real images, maps and results. No self-rated skill percentages.
 
 Pages with `needsReview: true` show a notice until I confirm their text. Currently: car rental chatbot, ChordsAI,
 CV Kit, Horizonte and the weather warehouse module.
+
+### Hiding a project
+
+To take a project off the site without deleting it, add `hidden: true` to its front matter. It disappears from the
+home page, the projects list, the CV page and the live-apps list, and its own page is no longer built. Hiding a
+parent (for example `horizonte.md`) also hides its modules. Set it back to `false` (or delete the line) to show it
+again. Every live app should also be in `apps` in `src/config/site.ts`, with `projectSlug` pointing to its project.
 
 ## Adding Spanish
 
